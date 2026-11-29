@@ -36,6 +36,13 @@
     }
   },
   "context_servers": {
+    "magpie-memory": {
+      "command": "/Applications/magpie.app/Contents/MacOS/magpie",
+      "args": [
+        "mcp",
+        "memory"
+      ]
+    },
     "mcp-server-github": {
       "enabled": false,
       "remote": false,
