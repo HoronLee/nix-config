@@ -36,10 +36,11 @@ k6 = "latest"
 agy = "latest"
 claude = "latest"
 codex = "latest"
+pi = "latest"
 oh-my-pi = { version = "latest", rename_exe = "omp" }
 
 # Agent 辅助工具
-"npm:@mindfoldhq/trellis" = "latest"
+"npm:@mindfoldhq/trellis" = { version = "latest", prerelease = true }
 "npm:gitnexus" = "latest"
 "npm:billion-context" = "latest"
 "npm:agent-browser" = "latest"
