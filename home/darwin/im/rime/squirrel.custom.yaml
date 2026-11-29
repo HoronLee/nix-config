@@ -2,6 +2,8 @@ patch:
   app_options:
     com.mitchellh.ghostty:
       vim_mode: true
+    com.superlogical.rex:
+      ascii_mode: true
     com.neovide.neovide:
       vim_mode: true
     com.xunyong.hapigo:
