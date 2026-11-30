@@ -3,7 +3,7 @@ return {
   opts = function(_, opts)
     -- snacks.image 内置终端表仅含 kitty/ghostty/wezterm；
     -- Rex 支持 Kitty Graphics 与 Unicode placeholders (U=1)。
-    -- 插在列表开头，保留后续 tmux/zellij/ssh 规则的覆盖优先级。
+    -- 插在列表开头，保留后续 tmux/ssh 规则的覆盖优先级。
     table.insert(require("snacks.image.terminal").envs(), 1, {
       name = "rex",
       terminal = "rex",

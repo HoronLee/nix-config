@@ -4,7 +4,7 @@
 common/
 ├── agents/       # OMP、Codex、Claude
 ├── cli/          # eza、fzf、git、mise
-├── tui/          # btop、yazi、zellij、herdr
+├── tui/          # btop、yazi、herdr
 ├── terminals/    # Ghostty、Kitty
 ├── gui/          # 跨平台 GUI 包
 ├── editor/       # Neovim、Zed

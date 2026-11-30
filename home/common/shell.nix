@@ -22,7 +22,6 @@
       c = "clear";
       gssh = "ghostty +ssh --";
       kssh = "kitty +kitten ssh";
-      zj = "zellij";
     };
     interactiveShellInit = ''
       fish_vi_key_bindings
