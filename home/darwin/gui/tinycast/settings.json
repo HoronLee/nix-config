@@ -12,6 +12,7 @@
   "appearance": {
     "theme": "system",
     "animations": true,
+    "iconStyle": "system",
     "interfaceSize": "standard",
     "compactMode": true,
     "compactBarCommands": [
@@ -49,7 +50,7 @@
       "~/Applications"
     ],
     "apps": {
-      "com.microsoft.edgemac": {
+      "com.ardia.browser": {
         "shortcut": "hyper+b",
         "alias": null,
         "showInLauncher": true
@@ -96,6 +97,8 @@
     "webSearch": false,
     "choices": true,
     "expandsReasoning": false,
+    "usageMenuBar": false,
+    "usageAlerts": true,
     "systemPrompt": "",
     "systemPromptEnabled": true,
     "retentionDays": "forever",
@@ -125,6 +128,7 @@
     "scopes": [
       "~"
     ],
+    "includesHiddenFiles": false,
     "ignorePatterns": [],
     "removedDefaultPatterns": [],
     "showInLauncher": false,
