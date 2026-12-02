@@ -5,6 +5,8 @@
     adwaita-icon-theme
     # 文件浏览器
     nautilus
+    # 编辑器；配置与扩展由 Microsoft 账号同步。
+    vscode
     # 即时通讯
     telegram-desktop
     # QQ 是 Electron：默认走 XWayland，GTK 在未设 GTK_IM_MODULE 时按 locale 回落 im-xim，

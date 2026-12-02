@@ -36,7 +36,10 @@
         "rustdesk"
         # nixpkgs 只有 0.10.3-beta，官方 cask 是 0.12.8 且上游 auto_updates。
         "tinycast"
+        # nixpkgs 的 vscode 在 macOS 保留自动更新，会原地改写 store；使用官方 cask。
+        "visual-studio-code"
         # 以下应用没有可用的 Darwin nixpkg，保留官方 cask。
+        "ardia"
         "motrix"
         "nyaterm"
         "apifox"
