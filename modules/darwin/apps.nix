@@ -6,6 +6,8 @@
     {
       homebrew.taps = [
         "nyakang/nyaterm"
+        # leaf 的第三方 tap；需显式声明，cleanup = "check" 才认。
+        "deepanshumishraa/tap"
       ];
     }
     # brew formula 形式的 CLI 工具与运行依赖。
@@ -14,6 +16,8 @@
         "mole"
         # GitNexus / LadybugDB 的 macOS 预编译库依赖 Homebrew OpenSSL。
         "openssl@3"
+        # 终端 PDF/Markdown/Office 阅读与 diff/PR 审阅；nixpkgs 无包，用第三方 tap 全名避免撞 core 的同名 formula。
+        "deepanshumishraa/tap/leaf"
       ];
     }
     {
