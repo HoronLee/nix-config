@@ -6,7 +6,7 @@ Linux 专属用户配置，分为 core 和 gui 两层。
 linux/
 ├── default.nix        # Linux core：CLI 包，默认关闭 fontconfig
 ├── packages.nix       # Linux CLI/诊断/硬件工具
-├── tui/magpie.nix     # Magpie TUI 与 CLI
+├── services/magpie.nix # Magpie CLI 与常驻网关用户服务
 ├── tui/yazi.nix       # Yazi 图形剪贴板支持，仅由 gui/ 导入
 ├── gui/               # Linux GUI 应用、fontconfig、图形剪贴板支持
 ├── wm/niri/           # Niri 用户配置
@@ -42,4 +42,6 @@ linux/
 
 ## 服务器
 
-`home/profiles/linux-server.nix` 导入 `core.nix`、`linux` 和 `tui/magpie.nix`，不导入 `gui/`、`wm/`、`ws/`、`desktops/`、`im/`。SSH agent 由 `home/common/ssh.nix` 提供。服务器可通过 SSH 使用 `magpie-cli tui`；桌面由 `gui/magpie.nix` 安装 `magpie-app`。
+`home/profiles/linux-server.nix` 导入 `core.nix` 和 `linux`，不导入 `gui/`、`wm/`、`ws/`、`desktops/`、`im/`。SSH agent 由 `home/common/ssh.nix` 提供。
+
+`linux/services/magpie.nix` 在所有 Linux 主机安装 `magpie-cli` 并启用 `magpie.service`（`magpie-cli serve`）；`users.users.horonlee.linger = true` 让用户管理器随开机启动，SSH 登录前 gateway 已可用。桌面另由 `gui/magpie.nix` 安装 `magpie-app`，是否登录自启托盘由 `magpie-app autostart on|off` 管理（写入 XDG autostart，niri 会拉起 `xdg-desktop-autostart.target`）；打开后连接常驻网关。

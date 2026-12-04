@@ -11,7 +11,7 @@
 ## Profiles
 | Profile | 导入 | 适用 |
 | --- | --- | --- |
-| `linux-server.nix` | `core.nix` + `linux` + `linux/tui/magpie.nix` | 无 GUI 服务器 |
+| `linux-server.nix` | `core.nix` + `linux` | 无 GUI 服务器 |
 | `linux-desktop-niri.nix` | `gui.nix` + `linux` + `linux/gui` + Niri/Noctalia + Rime | Linux 桌面 |
 | `darwin.nix` | `gui.nix` + `darwin/packages.nix` + Karabiner + Rime | macOS |
 SSH 客户端配置位于 `common/ssh.nix`：Linux 启用 Home Manager 的 systemd `ssh-agent`，macOS 直接使用系统 `launchd` agent 并开启 `UseKeychain`。

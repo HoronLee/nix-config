@@ -2,6 +2,7 @@
 {
   imports = [
     ./packages.nix
+    ./services/magpie.nix
   ];
   # Home Manager 默认启用 fontconfig；仅由 GUI 层重新开启。
   fonts.fontconfig.enable = lib.mkDefault false;
