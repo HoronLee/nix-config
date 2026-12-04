@@ -2,6 +2,13 @@
 {
   # Enable networking
   networking.networkmanager.enable = true;
+  networking.nftables = {
+    enable = true;
+    # 避免重载防火墙时清空 Docker / k3s / Mihomo 动态维护的规则表。
+    flushRuleset = false;
+  };
+  # 兼容 Docker 网桥、k3s CNI 路由与 TUN 代理。
+  networking.firewall.checkReversePath = "loose";
   # 系统时区。
   time.timeZone = "Asia/Shanghai";
   # Select internationalisation properties.

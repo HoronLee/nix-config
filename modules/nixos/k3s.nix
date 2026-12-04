@@ -28,5 +28,9 @@
       "cni0"
       "flannel.1"
     ];
+    # 放行 k3s 默认 Pod / Service 网段，后续更换 CNI（Cilium / Calico）或引入 Istio 时仍有效。
+    extraInputRules = ''
+      ip saddr { 10.42.0.0/16, 10.43.0.0/16 } accept
+    '';
   };
 }
