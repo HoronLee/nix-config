@@ -68,7 +68,7 @@ sudo darwin-rebuild switch --flake .#mbp-m2pro
 
 ## Important Files
 
-- `flake.nix` / `flake.lock`：nixpkgs `nixos-unstable`、HM `master`、Catppuccin `main`、OMP、`sugar/magpie`。
+- `flake.nix` / `flake.lock`：nixpkgs `nixos-unstable`、HM `master`、Catppuccin `main`、OMP、`asnk-dev/magpie`。
 - `lib/mkNixosHost.nix` / `lib/mkDarwinHost.nix`：组合系统与内嵌 HM，并传入 `mylib`；NixOS 侧还传 `magpieApp`。
 - `hosts/x86_64-linux/dell-t7810/hardware-configuration.nix`：桌面工作站的磁盘、挂载和 swap。
 - `modules/nixos/system/user.nix`：账户与公钥；改用户名需同步 flake 的 `username`。`home/common/cli/git.nix` 管 Git 身份。

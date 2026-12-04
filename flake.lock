@@ -107,11 +107,11 @@
         "rev": "543e6920889666cdd50e01ee28e2d5f4504adc2b",
         "revCount": 59,
         "type": "git",
-        "url": "https://forge.asnk.io/sugar/magpie"
+        "url": "https://github.com/asnk-dev/magpie"
       },
       "original": {
         "type": "git",
-        "url": "https://forge.asnk.io/sugar/magpie"
+        "url": "https://github.com/asnk-dev/magpie"
       }
     },
     "nix-cachyos-kernel": {

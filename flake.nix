@@ -17,7 +17,7 @@
     };
     # 固定上游源码的 Magpie 打包，附 magpie.cachix.org 缓存。
     magpie = {
-      url = "git+https://forge.asnk.io/sugar/magpie";
+      url = "git+https://github.com/asnk-dev/magpie";
     };
     # CachyOS latest 内核；release 分支带二进制缓存。
     nix-cachyos-kernel = {
