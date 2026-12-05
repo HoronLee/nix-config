@@ -3,6 +3,16 @@
   virtualisation.docker = {
     enable = true;
     enableOnBoot = true;
+    # 定期清理超过 7 天未使用的容器镜像与 BuildKit 构建缓存（默认不触碰数据卷）。
+    autoPrune = {
+      enable = true;
+      dates = "weekly";
+      persistent = true;
+      flags = [
+        "--all"
+        "--filter=until=168h"
+      ];
+    };
   };
 
   users.users.horonlee.extraGroups = [ "docker" ];
