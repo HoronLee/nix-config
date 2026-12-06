@@ -66,6 +66,18 @@
           ]
         }
       ]
+    },
+    {
+      "host": "192.168.6.166",
+      "username": "horonlee",
+      "args": [],
+      "projects": [
+        {
+          "paths": [
+            "/home/horonlee/projects/servora-kit/plateau"
+          ]
+        }
+      ]
     }
   ],
   "base_keymap": "Zed",
