@@ -36,7 +36,6 @@ k6 = "latest"
 agy = "latest"
 claude = "latest"
 codex = "latest"
-pi = "latest"
 oh-my-pi = { version = "latest", rename_exe = "omp" }
 
 # Agent 辅助工具
