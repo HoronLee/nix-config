@@ -34,7 +34,7 @@ linux/
 ## GUI
 
 - `gui/packages.nix`：无条件安装的 Linux GUI 包。
-- `gui/magpie.nix`：安装 `magpie-app`，包定义与补丁在 `pkgs/magpie/`。
+- `gui/magpie.nix`：安装 `magpie-app`，`pkgs/magpie/default.nix` 为其 wrapper 设置 `MAGPIE_EXECUTABLE`。
 - `gui/obs.nix`：受 `my.apps.obs` 控制。
 - `gui/default.nix`：启用 fontconfig，导入 `tui/yazi.nix` 的 Wayland/X11 剪贴板工具；服务器不导入这些设置。
 

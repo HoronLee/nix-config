@@ -1,5 +1,4 @@
-# 上游 flake 已固定 Magpie 源码和缓存；这里只加本地启动项补丁，
-# 并通过 overlay 把 CLI 与桌面包暴露给 nixpkgs。
+# 通过 overlay 暴露上游 flake 的 CLI 与桌面包。
 { magpie }:
 final: _prev:
 let
@@ -9,9 +8,9 @@ in
 {
   magpie-cli = packages.magpie-cli;
 
-  # 上游用 os.Executable() 写启动项，会绕过 wrapGAppsHook3 的环境。
+  # appdir.Launcher() 在 Nix profile 中查找 magpie，因此由 wrapper
+  # 设置 MAGPIE_EXECUTABLE，显式指向 magpie-app 的包装入口。
   magpie-app = packages.magpie-app.overrideAttrs (old: {
-    patches = (old.patches or [ ]) ++ [ ./exec-wrapper.patch ];
     preFixup = (old.preFixup or "") + ''
       gappsWrapperArgs+=(--set MAGPIE_EXECUTABLE "$out/bin/magpie-app")
     '';
