@@ -2,6 +2,7 @@
 {
   imports = [
     ./services.nix
+    ./alma-desktop.nix
     ./firefox.nix
     ./niri.nix
     ./input-method.nix

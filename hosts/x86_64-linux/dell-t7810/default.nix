@@ -2,7 +2,6 @@
 {
   imports = [
     ./hardware-configuration.nix
-    ./alma.nix
     ./services.nix
     ../../../modules/nixos/system
     ../../../modules/nixos/docker.nix

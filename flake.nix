@@ -44,7 +44,6 @@
         overlays = [
           nix-cachyos-kernel.overlays.pinned
           (import ./pkgs/magpie { inherit magpie; })
-          (final: _prev: { alma-server = final.callPackage ./pkgs/alma-server { }; })
         ];
       };
       mkDarwinHost = import ./lib/mkDarwinHost.nix {
