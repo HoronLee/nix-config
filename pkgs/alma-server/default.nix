@@ -6,11 +6,11 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "alma-server";
-  version = "0.4.2065";
+  version = "0.4.2130";
 
   src = fetchurl {
     url = "https://github.com/yetone/alma-releases/releases/download/v${finalAttrs.version}/alma-server-${finalAttrs.version}-linux-x64.tar.gz";
-    hash = "sha256-MNnZWZcPrJuCu4WF6OmmAlAZBShkkgOI4vEEH7LrPmE=";
+    hash = "sha256-WpTH/AKLwHCwnp7Dq8OQxVPZK5x+W8FQmYiYoRyqc9M=";
   };
 
   nativeBuildInputs = [ autoPatchelfHook ];

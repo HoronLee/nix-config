@@ -5,7 +5,7 @@
 }:
 let
   pname = "nyaterm";
-  version = "2.0.1";
+  version = "2.1.0";
 
   # 更新版本：
   # 1. 修改上面的 version。
@@ -16,7 +16,7 @@ let
   # 4. 如果上游改了产物命名，同步修改 url 和文件名。
   src = fetchurl {
     url = "https://github.com/nyakang/nyaterm/releases/download/v${version}/NyaTerm_${version}_linux_x64.AppImage";
-    hash = "sha256-0+PBHjyO/cdaMIS8JZ7F1zSpDtJr/wahjHbaGcHE68M=";
+    hash = "sha256-CNO1EC1J91rvevWKFSRHlDdwGQCbTRlkD1o/G9nfahg=";
   };
 
   appimageContents = appimageTools.extract {
