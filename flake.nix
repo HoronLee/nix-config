@@ -44,6 +44,7 @@
         overlays = [
           nix-cachyos-kernel.overlays.pinned
           (import ./pkgs/magpie { inherit magpie; })
+          (final: _prev: { alma-server = final.callPackage ./pkgs/alma-server { }; })
         ];
       };
       mkDarwinHost = import ./lib/mkDarwinHost.nix {
@@ -73,7 +74,10 @@
           system = "x86_64-linux";
           hostModule = ./hosts/x86_64-linux/dell-t7810;
           username = "horonlee";
-          homeModule = ./home/profiles/linux-desktop-niri.nix;
+          homeModule.imports = [
+            ./home/profiles/linux-desktop-niri.nix
+            ./home/linux/services/alma-server.nix
+          ];
         };
       };
       darwinConfigurations = {
