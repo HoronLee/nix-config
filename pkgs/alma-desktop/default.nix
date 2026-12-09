@@ -6,10 +6,10 @@
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "alma-desktop";
-  version = "0.4.2130";
+  version = "0.4.2167";
   src = fetchurl {
     url = "https://github.com/yetone/alma-releases/releases/download/v${finalAttrs.version}/alma-${finalAttrs.version}-linux-x64.zip";
-    hash = "sha256-o3VwaJL1qkjGY11PdERd4OU8nr5HuMafVdyiKTQkqZk=";
+    hash = "sha256-jtZcqShDQmPhuWyaqBihS/AagfUHVulhFLXpnMTs9rQ=";
   };
   nativeBuildInputs = [ unzip ];
   sourceRoot = "Alma";

@@ -3,7 +3,12 @@ let
   alma = pkgs.callPackage ../../../pkgs/alma-desktop { };
 in
 {
-  home.packages = [ alma ];
+  # Alma 在 Wayland 下调用 grim 抓屏、wtype 输入按键和文字。
+  home.packages = [
+    alma
+    pkgs.grim
+    pkgs.wtype
+  ];
   systemd.user.services.alma-desktop = {
     Unit = {
       Description = "Alma Desktop";
