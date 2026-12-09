@@ -5,7 +5,7 @@
   unzip,
 }:
 stdenvNoCC.mkDerivation (finalAttrs: {
-  pname = "alma-gui";
+  pname = "alma-desktop";
   version = "0.4.2130";
   src = fetchurl {
     url = "https://github.com/yetone/alma-releases/releases/download/v${finalAttrs.version}/alma-${finalAttrs.version}-linux-x64.zip";

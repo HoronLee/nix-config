@@ -4,7 +4,12 @@
 let
   pkgs = import ./locked-nixpkgs.nix {
     inherit system;
-    config.allowUnfreePredicate = pkg: pkgs.lib.getName pkg == "alma-server";
+    config.allowUnfreePredicate =
+      pkg:
+      builtins.elem (pkgs.lib.getName pkg) [
+        "alma-desktop"
+        "alma-server"
+      ];
   };
 in
 # Register versioned packages here. Each lives at pkgs/<name>/default.nix.
@@ -15,6 +20,7 @@ builtins.listToAttrs (
       value = pkgs.callPackage (../pkgs + "/${name}") { };
     })
     [
+      "alma-desktop"
       "alma-server"
       "nyaterm"
     ]

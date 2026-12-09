@@ -1,6 +1,6 @@
 { pkgs, ... }:
 let
-  alma = pkgs.callPackage ../../../pkgs/alma-gui { };
+  alma = pkgs.callPackage ../../../pkgs/alma-desktop { };
 in
 {
   # Alma 用 dlopen 加载桌面库；GTK、WebKitGTK 4.1 和 libsoup 3 已在桌面层提供。
@@ -16,7 +16,7 @@ in
 
   home-manager.users.horonlee = {
     home.packages = [ alma ];
-    systemd.user.services.alma-gui = {
+    systemd.user.services.alma-desktop = {
       Unit = {
         Description = "Alma Desktop";
         PartOf = [ "graphical-session.target" ];
