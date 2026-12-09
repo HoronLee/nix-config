@@ -40,3 +40,8 @@ check: eval
 update *inputs:
     @token="$(gh auth token 2>/dev/null || true)"; \
       NIX_CONFIG="${token:+access-tokens = github.com=$token}" nix flake update -- "$@"
+
+# 更新全部本地包并检查 Rime 模型，也可指定单个目标或版本。
+[positional-arguments]
+update-package *args:
+    nix run --file ./tools/update-package.nix '' -- "$@"

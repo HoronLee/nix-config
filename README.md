@@ -283,7 +283,7 @@ nh darwin build         # macOS 构建，不应用
 nh darwin switch        # macOS 构建并应用
 ```
 
-仓库根目录的 `justfile` 封装校验、格式化与带 GitHub token 的锁文件更新：
+仓库根目录的 `justfile` 提供校验、格式化和更新命令：
 
 ```sh
 just              # 列出可用任务
@@ -292,7 +292,12 @@ just fmt          # 格式化所有 Nix 文件
 just eval         # 动态求值全部主机的 toplevel
 just check        # 全部主机求值 + 跨平台 flake 检查，不构建
 just update       # 更新全部输入，仅明确升级依赖时使用
-just update nixpkgs home-manager # 只更新指定输入
+just update nixpkgs home-manager  # 只更新指定输入
+just update magpie                # 更新 Magpie 的 flake input
+just update-package               # 更新本地包并检查 Rime 模型，有失败则返回非零
+just update-package nyaterm        # 更新单个包到官方最新正式版
+just update-package nyaterm 2.1.0  # 更新到指定版本
+just update-package grammar-model  # 单独刷新 Rime 模型哈希
 ```
 
 新增主机后，`hosts`、`eval` 和 `check` 无需更新主机列表，且都不写入 `flake.lock`。
