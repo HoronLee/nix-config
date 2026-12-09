@@ -5,6 +5,7 @@
     ./services.nix
     ../../../modules/nixos/system
     ../../../modules/nixos/docker.nix
+    ../../../modules/nixos/k3s.nix
     ../../../modules/nixos/desktop
     ../../../modules/nixos/desktop/greeter.nix
     ../../../modules/nixos/apps.nix
