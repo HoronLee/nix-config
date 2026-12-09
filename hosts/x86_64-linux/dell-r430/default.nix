@@ -9,12 +9,8 @@
     ../../../modules/nixos/k3s.nix
     ../../../modules/nixos/server.nix
   ];
-
   networking.hostName = "dell-r430";
-
-  # 使用 26.05 ISO 安装，状态版本保持安装时的 release。
   system.stateVersion = "26.05";
-
   # UEFI + systemd-boot。
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
