@@ -74,10 +74,7 @@
           system = "x86_64-linux";
           hostModule = ./hosts/x86_64-linux/dell-t7810;
           username = "horonlee";
-          homeModule.imports = [
-            ./home/profiles/linux-desktop-niri.nix
-            ./home/linux/services/alma-server.nix
-          ];
+          homeModule = ./home/profiles/linux-desktop-niri.nix;
         };
       };
       darwinConfigurations = {
