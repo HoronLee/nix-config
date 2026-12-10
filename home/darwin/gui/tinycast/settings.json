@@ -60,6 +60,11 @@
         "alias": null,
         "showInLauncher": true
       },
+      "com.yetone.alma": {
+        "shortcut": "hyper+a",
+        "alias": null,
+        "showInLauncher": true
+      },
       "dev.zed.Zed": {
         "shortcut": "hyper+z",
         "alias": null,
