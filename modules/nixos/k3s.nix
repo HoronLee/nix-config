@@ -9,7 +9,7 @@
     enableGarbageCollect = true;
   };
 
-  # 允许 k3s 原生 containerd 通过 HTTP 拉取本机回环镜像仓。
+  # 允许 k3s 原生 containerd 通过 HTTP 拉取本机回环镜像仓，
   environment.etc."rancher/k3s/registries.yaml".text = ''
     mirrors:
       "localhost:5000":
@@ -18,6 +18,14 @@
       "127.0.0.1:5000":
         endpoint:
           - "http://127.0.0.1:5000"
+      # Plateau 开发期间放行本地自签 Zot 回环域名的开发期拉取。
+      "registry.plateau.localhost":
+        endpoint:
+          - "https://registry.plateau.localhost"
+    configs:
+      "registry.plateau.localhost":
+        tls:
+          insecure_skip_verify: true
   '';
 
   services.k3s = {
