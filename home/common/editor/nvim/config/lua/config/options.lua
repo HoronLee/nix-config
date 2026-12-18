@@ -22,6 +22,9 @@ end
 -- GUI 专属设置独立维护；在终端 Neovim 中该模块无副作用。
 require("config.neovide")
 
+-- 无图形环境的 Linux 终端启用 OSC 52 复制到操作端剪贴板。
+require("config.clipboard")
+
 -- 通过系统类型来选择 nvim 的终端，在linux优先选择 fish ，如果没有则使用 zsh 或者 bash
 if vim.fn.has("win32") == 1 then
   LazyVim.terminal.setup("pwsh")
