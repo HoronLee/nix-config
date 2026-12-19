@@ -41,9 +41,7 @@ oh-my-pi = { version = "latest", rename_exe = "omp" }
 # Agent 辅助工具
 "npm:@mindfoldhq/trellis" = { version = "latest", prerelease = true }
 "npm:gitnexus" = "latest"
-"npm:billion-context" = "latest"
 "npm:agent-browser" = "latest"
-rtk = "latest"
 
 [settings]
 # 项目里的版本文件（.node-version / .python-version / go.mod / rust-toolchain.toml 等）由 mise 处理。
