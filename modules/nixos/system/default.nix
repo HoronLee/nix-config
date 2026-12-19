@@ -7,6 +7,7 @@
     ./nix.nix
     ./user.nix
     ./ssh.nix
+    ./sops.nix
     ../frpc.nix
   ];
 }

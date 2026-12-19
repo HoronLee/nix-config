@@ -119,15 +119,17 @@ nh darwin switch        # macOS
 ## 目录
 
 ```text
-flake.nix                  # 输入、host 输出；含 CachyOS 内核输入
+flake.nix                  # 输入、host 输出；含 CachyOS 内核与 sops-nix
+.sops.yaml                 # sops 加密规则与 age 公钥
+secrets/                   # sops 加密的密文文件（不存明文）
 lib/
-  mkNixosHost.nix          # NixOS + 内嵌 HM，提供 CachyOS overlay
+  mkNixosHost.nix          # NixOS + sops-nix + 内嵌 HM，提供 CachyOS overlay
   mkDarwinHost.nix         # nix-darwin + 内嵌 HM
   scanPaths.nix            # 叶子目录自动导入
 hosts/<system>/<host>/     # 机器级系统配置
 modules/
   common/apps.nix          # 有平台差异的应用开关
-  nixos/system/            # base、nix、user、ssh
+  nixos/system/            # base、nix、user、ssh、sops
   nixos/desktop/           # services、firefox、niri、greeter、input-method
   nixos/apps.nix           # NixOS 侧应用安装
   nixos/server.nix         # 服务器基础模块
@@ -261,6 +263,50 @@ sudo clashtui
 - secret 在 `/var/lib/clashtui/mihomo/core_override_config.yaml`，初始为 `CHANGE_ME`。
 - 订阅链接需要返回 Clash YAML；base64 订阅先转换。
 - 用 `systemctl status mihomo` 查看服务状态。
+
+## 密钥管理（sops-nix）
+
+仓库使用 `sops-nix` + `age` 管理机密配置，全机共用个人 `age` 密钥（`age1pq1...`）。公钥和匹配规则在 `.sops.yaml`，加密文件放在 `secrets/`，私钥只存本地和密码管理器，绝不入库。
+
+### 私钥路径
+
+- **日常编辑（Linux / macOS 统一）**：`~/.config/sops/age/keys.txt`（由 `home/common/shell.nix` 通过 `SOPS_AGE_KEY_FILE` 指定，`chmod 600`）。
+- **NixOS 系统自动解密**：`/var/lib/sops-nix/key.txt`（由 `modules/nixos/system/sops.nix` 指定，`root:root 0600`）。
+
+新机器接入时放置私钥：
+
+```sh
+# 1. 日常编辑（Linux / macOS）
+mkdir -p ~/.config/sops/age && chmod 700 ~/.config/sops/age
+# 将密码管理器中的 AGE-SECRET-KEY-PQ-... 写入 ~/.config/sops/age/keys.txt 后：
+chmod 600 ~/.config/sops/age/keys.txt
+
+# 2. 需要系统级自动解密的 NixOS 主机
+sudo install -d -m 700 /var/lib/sops-nix
+sudo install -m 600 ~/.config/sops/age/keys.txt /var/lib/sops-nix/key.txt
+```
+
+### 日常使用
+
+```sh
+sops secrets/frp.yaml          # 解密编辑已有文件，保存退出自动加密
+sops secrets/<name>.yaml       # 按 .sops.yaml 规则新建加密文件
+git add secrets/<name>.yaml    # 新增文件必须先 git add，flake 才能读取
+sops updatekeys secrets/frp.yaml  # 修改 .sops.yaml 收件人后刷新密文
+```
+
+在 NixOS 模块中声明密钥（运行时解密到内存盘 `/run/secrets/...`，不写入 `/nix/store`）：
+
+```nix
+sops.secrets."frp/token" = {
+  sopsFile = ../../secrets/frp.yaml;
+  key = "token";
+  restartUnits = [ "frp.service" ];
+};
+# 服务里通过 config.sops.secrets."frp/token".path 读取解密路径
+```
+
+macOS 目前仅安装 `sops` / `age` CLI 用于编辑密文，尚未接入 `darwinModules.sops` 系统级解密。
 
 ## 状态版本
 

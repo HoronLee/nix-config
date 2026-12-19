@@ -38,4 +38,7 @@
 
   programs.bash.enable = true;
   programs.starship.enable = true;
+
+  # 统一 sops CLI 读取 age 私钥的路径。
+  home.sessionVariables.SOPS_AGE_KEY_FILE = "${config.home.homeDirectory}/.config/sops/age/keys.txt";
 }

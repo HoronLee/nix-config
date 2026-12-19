@@ -65,6 +65,10 @@
     tea
     # 权限与身份。
     openfga-cli
+    # 密钥管理。
+    age
+    sops
+    ssh-to-age
     # 终端文本与图像展示。
     cowsay
     figlet

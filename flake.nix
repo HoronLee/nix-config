@@ -23,6 +23,11 @@
     nix-cachyos-kernel = {
       url = "git+https://github.com/xddxdd/nix-cachyos-kernel?ref=release";
     };
+    # 基于 age 的声明式密钥管理。
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
   outputs =
     {
@@ -32,6 +37,7 @@
       magpie,
       nix-cachyos-kernel,
       darwin,
+      sops-nix,
       ...
     }:
     let
@@ -40,6 +46,7 @@
           nixpkgs
           home-manager
           catppuccin
+          sops-nix
           ;
         overlays = [
           nix-cachyos-kernel.overlays.pinned

@@ -7,15 +7,17 @@
 let
   cfg = config.my.frpc;
   tomlFormat = pkgs.formats.toml { };
+  useDefaultSops = cfg.tokenFile == null;
+  effectiveTokenFile = if useDefaultSops then config.sops.secrets."frp/token".path else cfg.tokenFile;
 in
 {
   options.my.frpc = {
     enable = lib.mkEnableOption "frpc client";
 
     tokenFile = lib.mkOption {
-      type = lib.types.path;
-      default = "/etc/frp/token";
-      description = "存放裸 frp token 的文件路径（0600）。";
+      type = lib.types.nullOr lib.types.str;
+      default = null;
+      description = "自定义裸 frp token 文件路径；留空时默认由 sops-nix 从 secrets/frp.yaml 解密。";
     };
 
     proxies = lib.mkOption {
@@ -32,6 +34,12 @@ in
   };
 
   config = lib.mkIf cfg.enable {
+    sops.secrets."frp/token" = lib.mkIf useDefaultSops {
+      sopsFile = ../../secrets/frp.yaml;
+      key = "token";
+      restartUnits = [ "frp.service" ];
+    };
+
     services.frp.instances."" = {
       enable = true;
       role = "client";
@@ -58,12 +66,15 @@ in
     };
 
     systemd.services.frp = {
-      unitConfig.ConditionPathExists = cfg.tokenFile;
-      serviceConfig.LoadCredential = "token:${cfg.tokenFile}";
+      unitConfig.ConditionPathExists = effectiveTokenFile;
+      serviceConfig.LoadCredential = "token:${effectiveTokenFile}";
     };
 
-    systemd.tmpfiles.rules = [
-      "d ${dirOf cfg.tokenFile} 0700 root root -"
-    ];
+    # 仅在手动指定非 /run/secrets 路径时创建父目录，避免改写 sops-nix 的目录权限。
+    systemd.tmpfiles.rules =
+      lib.mkIf (!useDefaultSops && !(lib.hasPrefix "/run/secrets" effectiveTokenFile))
+        [
+          "d ${dirOf effectiveTokenFile} 0700 root root -"
+        ];
   };
 }

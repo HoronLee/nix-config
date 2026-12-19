@@ -2,6 +2,7 @@
   nixpkgs,
   home-manager,
   catppuccin,
+  sops-nix,
   overlays ? [ ],
 }:
 {
@@ -20,6 +21,7 @@ nixpkgs.lib.nixosSystem {
         nixpkgs.overlays = overlays;
       }
     )
+    sops-nix.nixosModules.sops
     home-manager.nixosModules.home-manager
     {
       home-manager.sharedModules = [
