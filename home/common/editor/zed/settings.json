@@ -36,12 +36,8 @@
     }
   },
   "context_servers": {
-    "magpie-memory": {
-      "command": "/Applications/magpie.app/Contents/MacOS/magpie",
-      "args": [
-        "mcp",
-        "memory"
-      ]
+    "magpie": {
+      "url": "http://127.0.0.1:3425/mcp/magpie/hub/zed"
     },
     "mcp-server-github": {
       "enabled": false,
