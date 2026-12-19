@@ -15,6 +15,7 @@
       rerere.enabled = true;
     };
   };
+  programs.gh.enable = true;
   programs.lazygit.enable = true;
 
   home.sessionVariables.LG_CONFIG_FILE = toString (

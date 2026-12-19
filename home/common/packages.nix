@@ -61,7 +61,6 @@
     # 代码统计。
     tokei
     # 代码托管与协作。
-    gh
     tea
     # 权限与身份。
     openfga-cli
