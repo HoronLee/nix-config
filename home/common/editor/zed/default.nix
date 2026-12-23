@@ -1,9 +1,15 @@
-{ config, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 {
   catppuccin.zed.enable = false;
 
   programs.zed-editor = {
     enable = true;
+    package = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin null;
     # 设置和快捷键由仓库文件提供，Zed 负责写入。
     mutableUserSettings = false;
     mutableUserKeymaps = false;

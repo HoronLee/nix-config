@@ -42,6 +42,8 @@
         "tinycast"
         # nixpkgs 的 vscode 在 macOS 保留自动更新，会原地改写 store；使用官方 cask。
         "visual-studio-code"
+        # 使用官方签名的 Zed，避免本地网络授权无法匹配；配置仍由 Home Manager 管理。
+        "zed"
         # 以下应用没有可用的 Darwin nixpkg，保留官方 cask。
         "ardia"
         "motrix"
