@@ -16,7 +16,7 @@
 | `darwin.nix` | `gui.nix` + `darwin/packages.nix` + Karabiner + Rime | macOS |
 SSH 客户端配置位于 `common/ssh.nix`：Linux 启用 Home Manager 的 systemd `ssh-agent`，macOS 直接使用系统 `launchd` agent 并开启 `UseKeychain`。
 ## Rex
-`core.nix` 显式导入 `common/terminals/rex`，无图形界面的服务器也能加载。三台主机的 `~/.config/rex/init.lua` 都指向 `~/projects/nix-config/home/common/terminals/rex/init.lua`。同步后在相应主机执行 `rex config check` 和 `rex config reload`，无需重新构建系统。
+`core.nix` 显式导入 `common/terminals/rex`，无图形界面的服务器也能加载。三台主机的 `~/.config/rex/init.lua` 都指向 `~/projects/nix-config/home/common/terminals/rex/config/init.lua`。同步后在相应主机执行 `rex config check` 和 `rex config reload`，无需重新构建系统。
 macOS 由 Rex.app 提供 CLI 和 Server，Home Manager 只链接配置。Linux 使用官方 Preview 模块，见 [首次迁移](linux/README.md#rex)。
 ## Neovim 的 Nix 补全
 `common/editor/nvim/config/lua/plugins/nix.lua` 从自身真实路径向上寻找 `flake.nix`，解析配置目录的符号链接，不依赖启动目录或固定克隆位置；遇到没有 flake 的 Git 仓库根目录就停止。
