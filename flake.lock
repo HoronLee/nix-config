@@ -198,6 +198,23 @@
         "type": "github"
       }
     },
+    "rex": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797980315,
+        "narHash": "sha256-VHtQVNKK+c/g1oyWgKuZyyqBh+LH/W0AUqiETKQLVac=",
+        "type": "tarball",
+        "url": "https://pkgs.superlogical.com/rex/nix/preview/1.1.0-preview.3.tar.gz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://pkgs.superlogical.com/rex/nix/preview.tar.gz"
+      }
+    },
     "root": {
       "inputs": {
         "catppuccin": "catppuccin",
@@ -206,6 +223,7 @@
         "magpie": "magpie",
         "nix-cachyos-kernel": "nix-cachyos-kernel",
         "nixpkgs": "nixpkgs_3",
+        "rex": "rex",
         "sops-nix": "sops-nix"
       }
     },

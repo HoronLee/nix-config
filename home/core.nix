@@ -5,6 +5,7 @@
     ./common/packages.nix
     ./common/theme.nix
     ./common/cli
+    ./common/terminals/rex
     ./common/tui
     ./common/shell.nix
     ./common/ssh.nix

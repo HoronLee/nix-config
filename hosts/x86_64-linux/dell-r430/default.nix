@@ -10,6 +10,13 @@
     ../../../modules/nixos/server.nix
   ];
   networking.hostName = "dell-r430";
+  home-manager.users.horonlee.services.rex = {
+    enable = true;
+    tailscale = {
+      enable = true;
+      hostname = "pe-r430-rex";
+    };
+  };
   system.stateVersion = "26.05";
   # UEFI + systemd-boot。
   boot.loader.systemd-boot.enable = true;

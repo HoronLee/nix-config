@@ -45,3 +45,13 @@ linux/
 `home/profiles/linux-server.nix` 导入 `core.nix` 和 `linux`，不导入 `gui/`、`wm/`、`ws/`、`desktops/`、`im/`。SSH agent 由 `home/common/ssh.nix` 提供。
 
 `linux/services/magpie.nix` 在所有 Linux 主机安装 `magpie-cli` 并启用 `magpie.service`（`magpie-cli serve`）；`users.users.horonlee.linger = true` 让用户管理器随开机启动，SSH 登录前 gateway 已可用。桌面另由 `gui/magpie.nix` 安装 `magpie-app`，是否登录自启托盘由 `magpie-app autostart on|off` 管理（写入 XDG autostart，niri 会拉起 `xdg-desktop-autostart.target`）；打开后连接常驻网关。
+
+## Rex
+
+R430 和 T7810 在各自的 `hosts/x86_64-linux/<主机>/default.nix` 中启用个人服务和内置 Tailscale。沿用各自的节点名和 `~/.local/state/rex`，不要删除登录状态。`linger` 已启用，机器启动后无需先登录 SSH。
+
+从 `rex server install` 迁移时，在每台主机首次切换前保存工作，另开普通 SSH 连接（不要在 Rex 会话中操作）：
+
+1. 执行 `~/.local/bin/rex server uninstall`，停用旧的 `rex.socket` 并移除安装器生成的用户服务。此操作会结束该主机上的 Rex 会话。
+2. 将旧的 `~/.local/bin/rex` 移出 PATH，避免覆盖 Home Manager 提供的 CLI。然后按正常流程执行 `nixos-rebuild switch`。
+3. 执行 `systemctl --user start rex.service`，用 `rex server status` 核对 Tailscale 域名和 HTTPS 地址。后续更新默认保留运行中的会话，准备好中断会话后再执行 `systemctl --user restart rex.service` 切换版本。

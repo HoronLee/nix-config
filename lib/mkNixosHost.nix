@@ -2,6 +2,7 @@
   nixpkgs,
   home-manager,
   catppuccin,
+  rex,
   sops-nix,
   overlays ? [ ],
 }:
@@ -26,6 +27,7 @@ nixpkgs.lib.nixosSystem {
     {
       home-manager.sharedModules = [
         catppuccin.homeModules.catppuccin
+        rex.homeManagerModules.default
       ];
       home-manager.extraSpecialArgs = {
         mylib = import ../lib;

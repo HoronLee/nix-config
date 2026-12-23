@@ -11,6 +11,13 @@
     ../../../modules/nixos/apps.nix
   ];
   networking.hostName = "dell-t7810";
+  home-manager.users.horonlee.services.rex = {
+    enable = true;
+    tailscale = {
+      enable = true;
+      hostname = "p-t7810-rex";
+    };
+  };
   system.stateVersion = "26.05";
   # UEFI + systemd-boot。
   boot.loader.systemd-boot.enable = true;

@@ -9,11 +9,8 @@
     enable = true;
     # 使用 OpenSSH 自身默认值，不生成 HM 的额外默认设置。
     enableDefaultConfig = false;
-    # 置顶引入 rex terminfo setup 生成的 SSH guard：向未安装 xterm-rex 的远端主机自动降级为 xterm-256color；
-    # OpenSSH 会静默忽略不存在的 Include 文件，未启用 Rex 的主机无副作用。
-    includes = [
-      "${config.xdg.configHome}/rex/ssh_config"
-    ];
+    # Rex.app 自带 CLI 时由 rex terminfo setup 提供 guard；Linux 由官方 HM 模块引入。
+    includes = lib.optional (!config.programs.rex.sshGuard) "${config.xdg.configHome}/rex/ssh_config";
     settings."*" = {
       AddKeysToAgent = "yes";
     }

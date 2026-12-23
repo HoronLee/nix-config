@@ -2,6 +2,7 @@
   home-manager,
   darwin,
   catppuccin,
+  rex,
 }:
 {
   system,
@@ -17,6 +18,7 @@ darwin.lib.darwinSystem {
     {
       home-manager.sharedModules = [
         catppuccin.homeModules.catppuccin
+        rex.homeManagerModules.default
       ];
       home-manager.extraSpecialArgs = {
         mylib = import ../lib;

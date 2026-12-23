@@ -15,6 +15,10 @@
       url = "github:catppuccin/nix/main";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    rex = {
+      url = "https://pkgs.superlogical.com/rex/nix/preview.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     # 固定上游源码的 Magpie 打包，附 magpie.cachix.org 缓存。
     magpie = {
       url = "git+https://github.com/asnk-dev/magpie";
@@ -34,6 +38,7 @@
       nixpkgs,
       home-manager,
       catppuccin,
+      rex,
       magpie,
       nix-cachyos-kernel,
       darwin,
@@ -46,6 +51,7 @@
           nixpkgs
           home-manager
           catppuccin
+          rex
           sops-nix
           ;
         overlays = [
@@ -58,6 +64,7 @@
           home-manager
           darwin
           catppuccin
+          rex
           ;
       };
     in
