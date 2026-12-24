@@ -43,7 +43,6 @@
     # 编程语言。
     lua5_5
     # 包管理器。
-    mise
     lua55Packages.luarocks
     # Protobuf 与接口定义。
     protobuf
