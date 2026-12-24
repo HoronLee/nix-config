@@ -72,6 +72,11 @@
           "paths": [
             "/home/horonlee/projects/servora-kit/plateau"
           ]
+        },
+        {
+          "paths": [
+            "/home/horonlee/projects/servora-kit/servora"
+          ]
         }
       ]
     }

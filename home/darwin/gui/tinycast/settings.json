@@ -1,56 +1,77 @@
 {
-  "general": {
-    "launcherShortcut": "cmd+space",
-    "showInMenuBar": true,
-    "automaticallyCheckForUpdates": true,
-    "popToRootSeconds": 0,
-    "escapeKeyBehavior": "navigateBackOrClose",
-    "autoSwitchInputSource": "com.apple.keylayout.ABC",
-    "supportReminders": true,
-    "language": "zh-Hans"
-  },
-  "appearance": {
-    "theme": "system",
-    "animations": true,
-    "iconStyle": "system",
-    "interfaceSize": "standard",
-    "compactMode": true,
-    "widgets": {
-      "cards": [],
-      "hidden": false,
-      "hideTitles": false,
-      "zones": [
-        "Europe/London",
-        "Asia/Tokyo",
-        "America/New_York"
-      ]
+  "ai" : {
+    "choices" : true,
+    "commands" : {
+
     },
-    "widgetFlight": null,
-    "compactBarCommands": [
+    "enabled" : false,
+    "expandsReasoning" : false,
+    "newChatAfterMinutes" : 5,
+    "opensTo" : "recent",
+    "retentionDays" : "forever",
+    "systemPrompt" : "",
+    "systemPromptEnabled" : true,
+    "toolRounds" : 25,
+    "usageAlerts" : true,
+    "usageMenuBar" : false,
+    "webSearch" : false
+  },
+  "appearance" : {
+    "animations" : true,
+    "compactBarCommands" : [
       "command:clipboard-history",
       "command:search-emoji",
       "command:search-files",
       "command:search-quicklinks"
     ],
-    "followCursorAcrossDisplays": true,
-    "dragToReposition": false
+    "compactMode" : true,
+    "dragToReposition" : false,
+    "followCursorAcrossDisplays" : true,
+    "iconStyle" : "system",
+    "interfaceSize" : "standard",
+    "theme" : "system",
+    "widgetFlight" : null,
+    "widgets" : {
+      "cards" : [
+
+      ],
+      "hidden" : false,
+      "hideTitles" : false,
+      "zones" : [
+        "Europe/London",
+        "Asia/Tokyo",
+        "America/New_York"
+      ]
+    }
   },
-  "hyperKey": {
-    "key": "capsLock",
-    "includesShift": true,
-    "quickPress": "escape",
-    "secureInputCompatibility": false
+  "appleShortcuts" : {
+    "enabled" : false
   },
-  "calculator": {
-    "numberStyle": "system"
-  },
-  "search": {
-    "showsSuggestions": true,
-    "sensitivity": "medium"
-  },
-  "applications": {
-    "enabled": true,
-    "searchScopes": [
+  "applications" : {
+    "apps" : {
+      "com.ardia.browser" : {
+        "alias" : null,
+        "shortcut" : "hyper+b",
+        "showInLauncher" : true
+      },
+      "com.superlogical.rex" : {
+        "alias" : null,
+        "shortcut" : "hyper+t",
+        "showInLauncher" : true
+      },
+      "com.yetone.alma" : {
+        "alias" : null,
+        "shortcut" : "hyper+a",
+        "showInLauncher" : true
+      },
+      "dev.zed.Zed" : {
+        "alias" : null,
+        "shortcut" : "hyper+z",
+        "showInLauncher" : true
+      }
+    },
+    "enabled" : true,
+    "searchScopes" : [
       "/Applications",
       "/Applications/Utilities",
       "/System/Applications",
@@ -59,217 +80,233 @@
       "/System/Volumes/Preboot/Cryptexes/App/System/Applications",
       "/System/Library/CoreServices/Finder.app",
       "~/Applications"
-    ],
-    "apps": {
-      "com.ardia.browser": {
-        "shortcut": "hyper+b",
-        "alias": null,
-        "showInLauncher": true
-      },
-      "com.superlogical.rex": {
-        "shortcut": "hyper+t",
-        "alias": null,
-        "showInLauncher": true
-      },
-      "com.yetone.alma": {
-        "shortcut": "hyper+a",
-        "alias": null,
-        "showInLauncher": true
-      },
-      "dev.zed.Zed": {
-        "shortcut": "hyper+z",
-        "alias": null,
-        "showInLauncher": true
-      }
-    }
+    ]
   },
-  "systemSettings": {
-    "enabled": true,
-    "panes": {}
+  "calculator" : {
+    "numberStyle" : "system"
   },
-  "systemActions": {
-    "enabled": true,
-    "actions": {}
-  },
-  "commands": {
-    "builtInEnabled": true,
-    "builtIn": {},
-    "enabled": true,
-    "showInLauncher": true
-  },
-  "quicklinks": {
-    "enabled": true,
-    "showInLauncher": true,
-    "opensNewWindow": false,
-    "passesSelectedText": false,
-    "confirmsBeforeDelete": true,
-    "commands": {}
-  },
-  "appleShortcuts": {
-    "enabled": false
-  },
-  "ai": {
-    "enabled": false,
-    "webSearch": false,
-    "choices": true,
-    "expandsReasoning": false,
-    "usageMenuBar": false,
-    "usageAlerts": true,
-    "systemPrompt": "",
-    "systemPromptEnabled": true,
-    "retentionDays": "forever",
-    "opensTo": "recent",
-    "newChatAfterMinutes": 5,
-    "toolRounds": 25,
-    "commands": {}
-  },
-  "quickActions": {
-    "targetLanguage": "",
-    "commands": {}
-  },
-  "dictation": {
-    "mode": "toggle",
-    "shortcut": null,
-    "playsSounds": true,
-    "model": "qwen-0.6b",
-    "microphone": null,
-    "destination": "paste",
-    "adaptsCapitalization": true,
-    "liveInsertion": true,
-    "releaseAfterMinutes": 1,
-    "language": null
-  },
-  "fileSearch": {
-    "enabled": true,
-    "scopes": [
-      "~"
-    ],
-    "includesHiddenFiles": false,
-    "ignorePatterns": [],
-    "removedDefaultPatterns": [],
-    "showInLauncher": false,
-    "commands": {}
-  },
-  "notes": {
-    "enabled": false,
-    "rendersMarkdown": true,
-    "showsFormattingBar": true,
-    "showsInMenuBar": false,
-    "folder": "~/Library/Mobile Documents/iCloud~md~obsidian/Documents/Blogs/Note",
-    "commands": {
-      "create-note": {
-        "shortcut": "hyper+n",
-        "alias": null,
-        "showInLauncher": true
-      }
-    }
-  },
-  "snippets": {
-    "showInLauncher": true,
-    "folder": null,
-    "defaultAction": "paste",
-    "commands": {}
-  },
-  "navigation": {
-    "enabled": false,
-    "menuSearchShowsAppleMenu": true,
-    "menuSearchDisabledApps": [],
-    "commands": {}
-  },
-  "windowManagement": {
-    "enabled": false,
-    "showInLauncher": true,
-    "gap": 0,
-    "cycle": "off",
-    "wrapDisplays": true,
-    "keepProportions": true,
-    "layoutsShowInLauncher": true,
-    "roomsShowInLauncher": true,
-    "shortcuts": {
-      "left-half": null,
-      "right-half": null,
-      "top-half": null,
-      "bottom-half": null,
-      "top-left-quarter": null,
-      "top-right-quarter": null,
-      "bottom-left-quarter": null,
-      "bottom-right-quarter": null,
-      "first-three-fourths": null,
-      "last-three-fourths": null,
-      "first-third": null,
-      "center-third": null,
-      "last-third": null,
-      "first-two-thirds": null,
-      "last-two-thirds": null,
-      "maximize": null,
-      "almost-maximize": null,
-      "reasonable-size": null,
-      "maximize-height": null,
-      "maximize-width": null,
-      "center": null,
-      "center-half": null,
-      "center-two-thirds": null,
-      "make-larger": null,
-      "make-smaller": null,
-      "restore": null,
-      "move-left": null,
-      "move-right": null,
-      "move-up": null,
-      "move-down": null,
-      "move-to-left-edge": null,
-      "move-to-right-edge": null,
-      "move-to-top-edge": null,
-      "move-to-bottom-edge": null,
-      "next-display": null,
-      "previous-display": null,
-      "toggle-fullscreen": null,
-      "previous-space": null,
-      "next-space": null
+  "calendar" : {
+    "autoJoinConfirms" : true,
+    "autoJoinNamedProvidersOnly" : false,
+    "commands" : {
+
     },
-    "aliases": {},
-    "customSizes": [],
-    "layouts": [],
-    "rooms": [],
-    "commands": {}
+    "hideCurrentEventAfterMinutes" : "never",
+    "joinWindowMinutes" : 5,
+    "launcherLimit" : 5,
+    "meetingBrowser" : null,
+    "menuBar" : "disabled",
+    "menuBarHidesWhenEmpty" : false,
+    "menuBarLinkedEventsOnly" : true,
+    "menuBarUpcomingEvents" : "today",
+    "showInLauncher" : true,
+    "span" : "todayAndTomorrow"
   },
-  "clipboard": {
-    "enabled": true,
-    "retentionDays": 90,
-    "defaultAction": "paste",
-    "disabledApps": [
+  "clipboard" : {
+    "commands" : {
+      "clipboard-history" : {
+        "alias" : null,
+        "shortcut" : "shift+cmd+c",
+        "showInLauncher" : true
+      }
+    },
+    "defaultAction" : "paste",
+    "disabledApps" : [
       "com.apple.keychainaccess",
       "com.apple.Passwords"
     ],
-    "commands": {
-      "clipboard-history": {
-        "shortcut": "shift+cmd+c",
-        "alias": null,
-        "showInLauncher": true
+    "enabled" : true,
+    "retentionDays" : 90
+  },
+  "commands" : {
+    "builtIn" : {
+
+    },
+    "builtInEnabled" : true,
+    "enabled" : true,
+    "showInLauncher" : true
+  },
+  "dictation" : {
+    "adaptsCapitalization" : true,
+    "destination" : "paste",
+    "language" : null,
+    "liveInsertion" : true,
+    "microphone" : null,
+    "mode" : "toggle",
+    "model" : "qwen-0.6b",
+    "playsSounds" : true,
+    "releaseAfterMinutes" : 1,
+    "shortcut" : null
+  },
+  "emoji" : {
+    "commands" : {
+
+    },
+    "enabled" : false,
+    "gridColumns" : 10,
+    "skinTone" : "none"
+  },
+  "fileSearch" : {
+    "commands" : {
+
+    },
+    "enabled" : true,
+    "ignorePatterns" : [
+
+    ],
+    "includesHiddenFiles" : false,
+    "removedDefaultPatterns" : [
+
+    ],
+    "scopes" : [
+      "~"
+    ],
+    "showInLauncher" : false
+  },
+  "general" : {
+    "automaticallyCheckForUpdates" : true,
+    "autoSwitchInputSource" : "com.apple.keylayout.ABC",
+    "escapeKeyBehavior" : "navigateBackOrClose",
+    "language" : "zh-Hans",
+    "launcherShortcut" : "cmd+space",
+    "popToRootSeconds" : 0,
+    "showInMenuBar" : true,
+    "supportReminders" : true
+  },
+  "hyperKey" : {
+    "includesShift" : true,
+    "key" : "capsLock",
+    "quickPress" : "escape",
+    "secureInputCompatibility" : false
+  },
+  "navigation" : {
+    "commands" : {
+
+    },
+    "enabled" : false,
+    "menuSearchDisabledApps" : [
+
+    ],
+    "menuSearchShowsAppleMenu" : true
+  },
+  "notes" : {
+    "commands" : {
+      "create-note" : {
+        "alias" : null,
+        "shortcut" : "hyper+n",
+        "showInLauncher" : true
       }
+    },
+    "enabled" : false,
+    "folder" : "~/Library/Mobile Documents/iCloud~md~obsidian/Documents/Blogs/Note",
+    "rendersMarkdown" : true,
+    "showsFormattingBar" : true,
+    "showsInMenuBar" : false
+  },
+  "quickActions" : {
+    "commands" : {
+
+    },
+    "targetLanguage" : ""
+  },
+  "quicklinks" : {
+    "commands" : {
+
+    },
+    "confirmsBeforeDelete" : true,
+    "enabled" : true,
+    "opensNewWindow" : false,
+    "passesSelectedText" : false,
+    "showInLauncher" : true
+  },
+  "search" : {
+    "sensitivity" : "medium",
+    "showsSuggestions" : true
+  },
+  "snippets" : {
+    "commands" : {
+
+    },
+    "defaultAction" : "paste",
+    "folder" : null,
+    "showInLauncher" : true
+  },
+  "systemActions" : {
+    "actions" : {
+
+    },
+    "enabled" : true
+  },
+  "systemSettings" : {
+    "enabled" : true,
+    "panes" : {
+
     }
   },
-  "emoji": {
-    "enabled": false,
-    "skinTone": "none",
-    "gridColumns": 10,
-    "commands": {}
-  },
-  "calendar": {
-    "showInLauncher": true,
-    "launcherLimit": 5,
-    "span": "todayAndTomorrow",
-    "joinWindowMinutes": 5,
-    "autoJoinConfirms": true,
-    "autoJoinNamedProvidersOnly": false,
-    "meetingBrowser": null,
-    "menuBar": "disabled",
-    "menuBarUpcomingEvents": "today",
-    "menuBarLinkedEventsOnly": true,
-    "menuBarHidesWhenEmpty": false,
-    "hideCurrentEventAfterMinutes": "never",
-    "commands": {}
-  },
-  "extensions": {
-    "showInLauncher": true
+  "windowManagement" : {
+    "aliases" : {
+
+    },
+    "commands" : {
+
+    },
+    "customSizes" : [
+
+    ],
+    "cycle" : "off",
+    "enabled" : false,
+    "gap" : 0,
+    "keepProportions" : true,
+    "layouts" : [
+
+    ],
+    "layoutsShowInLauncher" : true,
+    "rooms" : [
+
+    ],
+    "roomsShowInLauncher" : true,
+    "shortcuts" : {
+      "almost-maximize" : null,
+      "bottom-half" : null,
+      "bottom-left-quarter" : null,
+      "bottom-right-quarter" : null,
+      "center" : null,
+      "center-half" : null,
+      "center-third" : null,
+      "center-two-thirds" : null,
+      "first-third" : null,
+      "first-three-fourths" : null,
+      "first-two-thirds" : null,
+      "last-third" : null,
+      "last-three-fourths" : null,
+      "last-two-thirds" : null,
+      "left-half" : null,
+      "make-larger" : null,
+      "make-smaller" : null,
+      "maximize" : null,
+      "maximize-height" : null,
+      "maximize-width" : null,
+      "move-down" : null,
+      "move-left" : null,
+      "move-right" : null,
+      "move-to-bottom-edge" : null,
+      "move-to-left-edge" : null,
+      "move-to-right-edge" : null,
+      "move-to-top-edge" : null,
+      "move-up" : null,
+      "next-display" : null,
+      "next-space" : null,
+      "previous-display" : null,
+      "previous-space" : null,
+      "reasonable-size" : null,
+      "restore" : null,
+      "right-half" : null,
+      "toggle-fullscreen" : null,
+      "top-half" : null,
+      "top-left-quarter" : null,
+      "top-right-quarter" : null
+    },
+    "showInLauncher" : true,
+    "wrapDisplays" : true
   }
 }
