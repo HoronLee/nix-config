@@ -8,5 +8,4 @@
     ./wayvnc.nix
     ../tui/yazi.nix
   ];
-  fonts.fontconfig.enable = true;
 }

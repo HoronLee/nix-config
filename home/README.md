@@ -3,10 +3,10 @@
 ## 入口
 | 文件 | 内容 | 用途 |
 | --- | --- | --- |
-| `core.nix` | CLI、TUI、Neovim、OMP、主题 | 服务器 |
-| `gui.nix` | `core.nix` + 桌面字体 + `common/gui` | 桌面和 macOS |
-| `linux/default.nix` | Linux CLI 包，默认关闭 fontconfig | Linux core |
-| `linux/gui/` | Linux GUI、fontconfig、Yazi 图形剪贴板支持 | Linux 桌面 |
+| `core.nix` | CLI、TUI、Neovim、OMP、字体、主题 | 所有主机 |
+| `gui.nix` | `core.nix` + `common/gui` | 桌面和 macOS |
+| `linux/default.nix` | Linux CLI 包、Fontconfig | Linux core |
+| `linux/gui/` | Linux GUI、Yazi 图形剪贴板支持 | Linux 桌面 |
 | `profiles/` | 按主机角色组合 | flake 的 `homeModule` |
 ## Profiles
 | Profile | 导入 | 适用 |

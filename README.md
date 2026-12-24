@@ -150,9 +150,9 @@ home/
 - `modules/nixos/system/`：所有 NixOS 主机共享的系统基础。
 - `modules/nixos/desktop/`：桌面服务、Firefox、Niri、输入法。`greeter.nix` 单独导入，服务器默认不启动图形登录。
 - `modules/nixos/apps.nix`：需要 NixOS 系统集成的应用，例如 Clash Verge 的 service；`modules/darwin/apps.nix` 负责 macOS cask。
-- `home/core.nix`：CLI、TUI、Neovim和主题，不含桌面字体与 GUI。服务器使用这一层。
-- `home/gui.nix`：`core.nix` 加上桌面字体和跨平台 GUI，桌面和 macOS 使用。
-- `home/linux/default.nix`：Linux 专属 CLI/TUI；`home/linux/gui/`：Linux GUI 应用、fontconfig 和 Yazi 图形剪贴板支持。
+- `home/core.nix`：CLI、TUI、Neovim、字体和主题。服务器也使用这一层。
+- `home/gui.nix`：`core.nix` 加上跨平台 GUI，桌面和 macOS 使用。
+- `home/linux/default.nix`：Linux 专属 CLI/TUI 和 Fontconfig；`home/linux/gui/`：Linux GUI 应用和 Yazi 图形剪贴板支持。
 - `home/profiles/`：把上面的层组合成某类主机。
 
 ## 内核

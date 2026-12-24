@@ -3,6 +3,7 @@
   imports = [
     ./common/agents
     ./common/packages.nix
+    ./common/fonts.nix
     ./common/theme.nix
     ./common/cli
     ./common/terminals/rex

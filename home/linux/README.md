@@ -4,11 +4,11 @@ Linux 专属用户配置，分为 core 和 gui 两层。
 
 ```text
 linux/
-├── default.nix        # Linux core：CLI 包，默认关闭 fontconfig
+├── default.nix        # Linux core：CLI 包、Fontconfig
 ├── packages.nix       # Linux CLI/诊断/硬件工具
 ├── services/magpie.nix # Magpie CLI 与常驻网关用户服务
 ├── tui/yazi.nix       # Yazi 图形剪贴板支持，仅由 gui/ 导入
-├── gui/               # Linux GUI 应用、fontconfig、图形剪贴板支持
+├── gui/               # Linux GUI 应用、图形剪贴板支持
 ├── wm/niri/           # Niri 用户配置
 ├── ws/noctalia/       # Noctalia 用户配置
 ├── desktops/          # WM + WS 组合
@@ -36,13 +36,14 @@ linux/
 - `gui/packages.nix`：无条件安装的 Linux GUI 包。
 - `gui/magpie.nix`：安装 `magpie-app`，`pkgs/magpie/default.nix` 为其 wrapper 设置 `MAGPIE_EXECUTABLE`。
 - `gui/obs.nix`：受 `my.apps.obs` 控制。
-- `gui/default.nix`：启用 fontconfig，导入 `tui/yazi.nix` 的 Wayland/X11 剪贴板工具；服务器不导入这些设置。
+- `gui/default.nix`：导入 `tui/yazi.nix` 的 Wayland/X11 剪贴板工具；服务器不导入这些设置。
 
 跨平台 GUI 放到 `home/common/gui/`；完整规则见 [`home/README.md`](../README.md#gui-应用放置规则)。
 
 ## 服务器
 
 `home/profiles/linux-server.nix` 导入 `core.nix` 和 `linux`，不导入 `gui/`、`wm/`、`ws/`、`desktops/`、`im/`。SSH agent 由 `home/common/ssh.nix` 提供。
+服务器和桌面都通过 Fontconfig 加载 `home/common/fonts.nix` 中的字体，供 OMP 等程序在本机渲染含中文的图片。
 
 `linux/services/magpie.nix` 在所有 Linux 主机安装 `magpie-cli` 并启用 `magpie.service`（`magpie-cli serve`）；`users.users.horonlee.linger = true` 让用户管理器随开机启动，SSH 登录前 gateway 已可用。桌面另由 `gui/magpie.nix` 安装 `magpie-app`，是否登录自启托盘由 `magpie-app autostart on|off` 管理（写入 XDG autostart，niri 会拉起 `xdg-desktop-autostart.target`）；打开后连接常驻网关。
 

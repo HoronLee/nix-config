@@ -1,11 +1,11 @@
-{ lib, ... }:
+{ ... }:
 {
   imports = [
     ./packages.nix
     ./services/magpie.nix
   ];
-  # Home Manager 默认启用 fontconfig；仅由 GUI 层重新开启。
-  fonts.fontconfig.enable = lib.mkDefault false;
+  # 无桌面会话时，OMP 渲染 SVG 也需要用户字体。
+  fonts.fontconfig.enable = true;
   # 文件管理示例，暂不启用。
   # home.file.".config/i3/wallpaper.jpg".source = ./wallpaper.jpg;
   # home.file.".config/i3/scripts" = {
