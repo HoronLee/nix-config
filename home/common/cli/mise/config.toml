@@ -11,7 +11,6 @@ java = "25"
 
 # 包管理器
 uv = "latest"
-pipx = "latest"
 pnpm = "latest"
 yarn = "latest"
 
@@ -25,7 +24,6 @@ golangci-lint = "latest"
 prek = "latest"
 
 # Kubernetes
-kubebuilder = "latest"
 kubectl = "latest"
 helm = "latest"
 
