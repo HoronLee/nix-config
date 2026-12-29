@@ -3,7 +3,7 @@
 ## 入口
 | 文件 | 内容 | 用途 |
 | --- | --- | --- |
-| `core.nix` | CLI、TUI、Neovim、OMP、字体、主题 | 所有主机 |
+| `core.nix` | CLI、TUI、Neovim、OMP、Google Chrome、字体、主题 | 所有主机 |
 | `gui.nix` | `core.nix` + `common/gui` | 桌面和 macOS |
 | `linux/default.nix` | Linux CLI 包、Fontconfig | Linux core |
 | `linux/gui/` | Linux GUI、Yazi 图形剪贴板支持 | Linux 桌面 |

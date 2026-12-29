@@ -2,6 +2,7 @@
 {
   imports = [
     ./common/agents
+    ./common/browser.nix
     ./common/packages.nix
     ./common/fonts.nix
     ./common/theme.nix

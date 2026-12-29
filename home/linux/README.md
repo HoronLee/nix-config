@@ -44,6 +44,7 @@ linux/
 
 `home/profiles/linux-server.nix` 导入 `core.nix` 和 `linux`，不导入 `gui/`、`wm/`、`ws/`、`desktops/`、`im/`。SSH agent 由 `home/common/ssh.nix` 提供。
 服务器和桌面都通过 Fontconfig 加载 `home/common/fonts.nix` 中的字体，供 OMP 等程序在本机渲染含中文的图片。
+Linux 登录会话通过 `AGENT_BROWSER_EXECUTABLE_PATH` 和 `PUPPETEER_EXECUTABLE_PATH` 让 agent-browser 和 OMP 的 Chromium 模式复用 Core 提供的 Google Chrome，无需桌面会话。
 
 `linux/services/magpie.nix` 在所有 Linux 主机安装 `magpie-cli` 并启用 `magpie.service`（`magpie-cli serve`）；`users.users.horonlee.linger = true` 让用户管理器随开机启动，SSH 登录前 gateway 已可用。桌面另由 `gui/magpie.nix` 安装 `magpie-app`，是否登录自启托盘由 `magpie-app autostart on|off` 管理（写入 XDG autostart，niri 会拉起 `xdg-desktop-autostart.target`）；打开后连接常驻网关。
 

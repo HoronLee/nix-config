@@ -9,6 +9,7 @@ common/
 ├── gui/          # 跨平台 GUI 包
 ├── editor/       # Neovim、Zed
 ├── im/rime/      # Fcitx5 与 Squirrel 共用的 Rime 配置
+├── browser.nix   # Google Chrome 与 Linux 浏览器自动化环境变量
 ├── fonts.nix
 ├── packages.nix  # 语言、构建、LSP、CLI 与开发工具
 ├── shell.nix     # Fish、Bash、Starship
