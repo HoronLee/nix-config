@@ -11,6 +11,10 @@
       url = "github:nix-darwin/nix-darwin";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nur = {
+      url = "github:nix-community/NUR";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     catppuccin = {
       url = "github:catppuccin/nix/main";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -37,6 +41,7 @@
     {
       nixpkgs,
       home-manager,
+      nur,
       catppuccin,
       rex,
       magpie,
@@ -56,6 +61,7 @@
           ;
         overlays = [
           nix-cachyos-kernel.overlays.pinned
+          nur.overlays.default
           (import ./pkgs/magpie { inherit magpie; })
         ];
       };

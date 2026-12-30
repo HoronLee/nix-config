@@ -1,6 +1,6 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 let
-  alma = pkgs.callPackage ../../../pkgs/alma-desktop { };
+  alma = pkgs.nur.repos.MCSeekeri.alma;
 in
 {
   # Alma 在 Wayland 下调用 grim 抓屏、wtype 输入按键和文字。
@@ -16,9 +16,8 @@ in
       After = [ "graphical-session-pre.target" ];
     };
     Service = {
-      ExecStart = "${alma}/bin/alma";
+      ExecStart = lib.getExe alma;
       Environment = [
-        "ALMA_DATA_DIR=%h/.local/share/alma"
         "ALMA_PORT=23001"
         "ALMA_TOOL_APPROVAL=ask"
         "ALMA_AUTO_UPDATE=0"
