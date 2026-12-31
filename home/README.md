@@ -35,7 +35,7 @@ Home Manager 优先于系统模块：能由用户级 `home.packages` 安装的 G
 | 两个平台实现不同，且需要统一开关 | `my.apps` + 两侧实现 |
 | 需要选项、override、补丁、额外配置 | 单独 `<app>.nix` |
 `modules/common/apps.nix` 只定义 `my.apps` 选项，不负责安装；`modules/darwin/apps.nix` 只把选项映射到 cask；Nix 包不要放在这两个文件里。
-`my.apps` 只用于有平台差异或需要统一开关的应用，不用于所有跨平台包。当前使用它的只有 `clash-verge`、`ghostty`、`obs`。
+`my.apps` 只用于有平台差异或需要按主机启用的应用，例如 `ghostty`、`obs`、仅 macOS 的 `clash-verge` 和仅 NixOS 的 `steam`。
 ## 放哪里
 - 非交互 CLI：`common/cli/`
 - 交互式 TUI：`common/tui/`

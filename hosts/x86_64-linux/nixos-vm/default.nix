@@ -18,7 +18,6 @@
   # 使用 CachyOS latest 内核
   boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-latest;
   my.apps = {
-    clash-verge.enable = true;
     ghostty.enable = true;
     obs.enable = true;
   };

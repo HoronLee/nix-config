@@ -31,7 +31,7 @@ modules/
 - `sops.nix` 统一将 NixOS 解密密钥指向 `/var/lib/sops-nix/key.txt`（全机共用个人 age 私钥，不从 SSH host key 派生）。
 - `desktop/default.nix` 聚合桌面服务、Firefox、Niri、输入法和 Magpie 运行支持，并设置 `TERMINAL`；`greeter.nix` 单独导入，服务器不会启动图形登录。
 - `desktop/magpie.nix` 追加 Magpie 所需的图形 `nix-ld` 库；公共层只启用基础 `nix-ld`，用户包仍由 `home/linux/tui/magpie.nix` 和 `home/linux/gui/magpie.nix` 安装。
-- `apps.nix` 实现需要 NixOS 集成的应用，例如 `programs.clash-verge`。
+- `apps.nix` 实现需要 NixOS 集成的应用，例如 `programs.steam`。
 - `base.nix` 开启可再分发固件；`server.nix` 放服务器通用项（`smartd`），并导入 `server/mihomo`。
 - `frpc.nix` 提供 `my.frpc` 选项（默认关闭）；启用后注册 `frp.service`，默认由 `sops-nix` 解密 `secrets/frp.yaml` 并通过 systemd `LoadCredential` 传入（也可用 `my.frpc.tokenFile` 覆盖；文件不存在时自动跳过 unit）。
 - `lib/mkNixosHost.nix` 组合系统、`sops-nix` 与 Home Manager；`nix-cachyos-kernel` 和 Magpie 的 overlay 由 `flake.nix` 传入，内核仍由各 host 的 `boot.kernelPackages` 选择。
@@ -48,11 +48,10 @@ modules/
 
 Home Manager 优先：能在 `home/` 用 `home.packages` 或程序模块装好的应用，不放进 `modules/`。`modules/` 只处理需要系统服务、系统扩展、privileged helper 或系统级配置的应用。
 
-`my.apps` 只用于 Linux 和 macOS 实现不同、且需要统一开关的应用。选项在 `modules/common/apps.nix`，Linux 实现在 `modules/nixos/apps.nix`，macOS 实现在 `modules/darwin/apps.nix`。
+`my.apps` 用于需要按主机启用的应用。选项在 `modules/common/apps.nix`，Linux 实现在 `modules/nixos/apps.nix`，macOS 实现在 `modules/darwin/apps.nix`。`clash-verge` 仅适用于 macOS，`steam` 仅适用于 NixOS。
 
 ```nix
 my.apps = {
-  clash-verge.enable = true;
   ghostty.enable = true;
   obs.enable = true;
 };

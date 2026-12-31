@@ -22,7 +22,7 @@ common/
 - `cli/`、`tui/`、`terminals/`、`agents/` 的 `default.nix` 使用 `mylib.scanPaths ./.`。
 - `packages.nix` 按语言、包管理器、LSP、构建、开发辅助等用途分组；只提供 Darwin 版本的 CLI 放 `home/darwin/packages.nix`。
 - `mise` 管理编程语言运行时、包管理器、高频更新的开发 CLI 与 npm 工具；底层构建与通用 CLI 优先用 Nix，重复项由使用者主动避免。
-- 需要系统级集成的应用不在这里安装，例如 Clash Verge 的 service/TUN 由 `modules/nixos/apps.nix` 处理。
+- 需要系统级集成的应用不在这里安装，例如 Steam 的防火墙设置由 `modules/nixos/apps.nix` 处理。
 - 应用放置的完整规则见 [`home/README.md`](../README.md#gui-应用放置规则)。
 - Zed 的设置和快捷键通过可写符号链接同步；Catppuccin 配色与图标由 `settings.json` 的 `auto_install_extensions` 安装，应用按系统亮暗选择 Latte/Mocha，关闭 `catppuccin.zed` 集成以避免重复管理。
 - Ghostty、Kitty 在 macOS 上均将左右 Option 作为 Alt 使用。

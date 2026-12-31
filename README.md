@@ -149,7 +149,7 @@ home/
 - `hosts/`：硬件、bootloader、hostname、`system.stateVersion`。不放用户 dotfiles。
 - `modules/nixos/system/`：所有 NixOS 主机共享的系统基础。
 - `modules/nixos/desktop/`：桌面服务、Firefox、Niri、输入法。`greeter.nix` 单独导入，服务器默认不启动图形登录。
-- `modules/nixos/apps.nix`：需要 NixOS 系统集成的应用，例如 Clash Verge 的 service；`modules/darwin/apps.nix` 负责 macOS cask。
+- `modules/nixos/apps.nix`：需要 NixOS 系统集成的应用，例如 Steam；`modules/darwin/apps.nix` 负责 macOS cask。
 - `home/core.nix`：CLI、TUI、Neovim、字体和主题。服务器也使用这一层。
 - `home/gui.nix`：`core.nix` 加上跨平台 GUI，桌面和 macOS 使用。
 - `home/linux/default.nix`：Linux 专属 CLI/TUI 和 Fontconfig；`home/linux/gui/`：Linux GUI 应用和 Yazi 图形剪贴板支持。
@@ -237,11 +237,10 @@ brew info --cask <cask>
 
 ## 跨平台应用开关
 
-`clash-verge`、`ghostty` 和 `obs` 用 `my.apps` 控制：
+`ghostty` 和 `obs` 用 `my.apps` 控制。`clash-verge` 仅在 macOS 上安装，`steam` 仅在 NixOS 上安装：
 
 ```nix
 my.apps = {
-  clash-verge.enable = true;
   ghostty.enable = true;
   obs.enable = true;
 };
