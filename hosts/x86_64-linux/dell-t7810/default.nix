@@ -33,6 +33,7 @@
     open = false;
   };
   my.apps = {
+    flclash-oixcloud.enable = true;
     ghostty.enable = true;
     obs.enable = true;
     steam.enable = true;

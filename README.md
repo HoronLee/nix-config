@@ -237,7 +237,7 @@ brew info --cask <cask>
 
 ## 跨平台应用开关
 
-`ghostty` 和 `obs` 用 `my.apps` 控制。`clash-verge` 仅在 macOS 上安装，`steam` 仅在 NixOS 上安装：
+`ghostty` 和 `obs` 用 `my.apps` 控制。`clash-verge` 仅用于 macOS，`flclash-oixcloud` 和 `steam` 仅用于 NixOS：
 
 ```nix
 my.apps = {
@@ -247,6 +247,10 @@ my.apps = {
 ```
 
 选项定义在 `modules/common/apps.nix`。Linux 和 macOS 的实现分别放在对应平台模块里；统一开关只负责“这台桌面主机装不装这个应用”。像 VS Code、Telegram、Obsidian 这类两个平台都用同一个 nix 包的应用，直接放在 `home/common/gui/packages.nix`，不再经过 `my.apps`。
+
+`dell-t7810` 启用 `my.apps.flclash-oixcloud.enable`，登录桌面后自动启动 FlClash for oixCloud。要让它只在托盘启动，在应用的「常规 → 启动与后台」打开「静默启动」，保持「自启动」和「自动运行」关闭。手动从应用菜单打开时仍显示窗口。
+
+可在应用内登录 oixCloud 获取托管节点，或不登录，直接在「配置 → 添加配置」导入第三方 Clash / Mihomo 订阅。TUN 服务由系统管理，在应用内按需开启虚拟网卡。不要把订阅地址或登录凭据写入 Nix 配置。
 
 ## 服务器 Mihomo / ClashTui
 
@@ -340,6 +344,7 @@ just update       # 更新全部输入，仅明确升级依赖时使用
 just update nixpkgs home-manager  # 只更新指定输入
 just update magpie                # 更新 Magpie 的 flake input
 just update-package               # 更新本地包并检查 Rime 模型，有失败则返回非零
+just update-package flclash-oixcloud  # 更新 oixCloud 专版，替代应用内升级
 just update-package nyaterm        # 更新单个包到官方最新正式版
 just update-package nyaterm 2.1.0  # 更新到指定版本
 just update-package grammar-model  # 单独刷新 Rime 模型哈希

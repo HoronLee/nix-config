@@ -1,6 +1,9 @@
 { config, lib, ... }:
 {
-  imports = [ ../common/apps.nix ];
+  imports = [
+    ../common/apps.nix
+    ./desktop/flclash-oixcloud.nix
+  ];
 
   config = lib.mkIf config.my.apps.steam.enable {
     programs.steam = {
