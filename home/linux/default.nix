@@ -1,9 +1,6 @@
 { ... }:
 {
-  imports = [
-    ./packages.nix
-    ./services/magpie.nix
-  ];
+  imports = [ ./packages.nix ];
   # 无桌面会话时，OMP 渲染 SVG 也需要用户字体。
   fonts.fontconfig.enable = true;
   # 文件管理示例，暂不启用。

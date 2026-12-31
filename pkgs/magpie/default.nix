@@ -5,6 +5,7 @@ let
   system = final.stdenv.hostPlatform.system;
   packages = magpie.packages.${system};
   cli = packages.magpie-cli;
+  app = packages.magpie-app;
 in
 {
   # 复用上游 CLI 和 Bun 环境，避免把 .magpie-cli-wrapped 写入 MCP 配置。
@@ -21,11 +22,14 @@ in
         ln -s magpie-cli "$out/bin/magpie"
       '';
 
-  # appdir.Launcher() 在 Nix profile 中查找 magpie，因此由 wrapper
-  # 设置 MAGPIE_EXECUTABLE，显式指向 magpie-app 的包装入口。
-  magpie-app = packages.magpie-app.overrideAttrs (old: {
-    preFixup = (old.preFixup or "") + ''
-      gappsWrapperArgs+=(--set MAGPIE_EXECUTABLE "$out/bin/magpie-app")
+  # 保留上游 App 的 Cachix 缓存，只在外层指定 Launcher() 使用的桌面入口。
+  magpie-app = final.symlinkJoin {
+    inherit (app) pname version meta;
+    paths = [ app ];
+    nativeBuildInputs = [ final.makeWrapper ];
+    postBuild = ''
+      wrapProgram "$out/bin/magpie-app" --set MAGPIE_EXECUTABLE "$out/bin/magpie-app"
+      ln -s magpie-app "$out/bin/magpie"
     '';
-  });
+  };
 }

@@ -1,8 +1,7 @@
-{ pkgs, ... }:
-{
+package: {
   # 常驻网关；单元名与上游 `magpie daemon` 一致，app 页面能读到它的状态。
   # 不要再用 `magpie daemon install`：它会写同一个用户单元路径。
-  home.packages = [ pkgs.magpie-cli ];
+  home.packages = [ package ];
 
   systemd.user.services.magpie = {
     Unit = {
@@ -11,7 +10,7 @@
       After = [ "network-online.target" ];
     };
     Service = {
-      ExecStart = "${pkgs.magpie-cli}/bin/magpie-cli serve";
+      ExecStart = "${package}/bin/magpie serve";
       Restart = "on-failure";
       RestartSec = 5;
     };

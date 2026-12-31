@@ -6,7 +6,7 @@ Linux 专属用户配置，分为 core 和 gui 两层。
 linux/
 ├── default.nix        # Linux core：CLI 包、Fontconfig
 ├── packages.nix       # Linux CLI/诊断/硬件工具
-├── services/magpie.nix # Magpie CLI 与常驻网关用户服务
+├── services/magpie.nix # Magpie 命令与常驻网关用户服务
 ├── tui/yazi.nix       # Yazi 图形剪贴板支持，仅由 gui/ 导入
 ├── gui/               # Linux GUI 应用、图形剪贴板支持
 ├── wm/niri/           # Niri 用户配置
@@ -34,7 +34,6 @@ linux/
 ## GUI
 
 - `gui/packages.nix`：无条件安装的 Linux GUI 包。
-- `gui/magpie.nix`：安装 `magpie-app`，`pkgs/magpie/default.nix` 为其 wrapper 设置 `MAGPIE_EXECUTABLE`。
 - `gui/obs.nix`：受 `my.apps.obs` 控制。
 - `gui/default.nix`：导入 `tui/yazi.nix` 的 Wayland/X11 剪贴板工具；服务器不导入这些设置。
 
@@ -46,7 +45,11 @@ linux/
 服务器和桌面都通过 Fontconfig 加载 `home/common/fonts.nix` 中的字体，供 OMP 等程序在本机渲染含中文的图片。
 Linux 登录会话通过 `AGENT_BROWSER_EXECUTABLE_PATH` 和 `PUPPETEER_EXECUTABLE_PATH` 让 agent-browser 和 OMP 的 Chromium 模式复用 Core 提供的 Google Chrome，无需桌面会话。
 
-`linux/services/magpie.nix` 在所有 Linux 主机安装 `magpie-cli` 并启用 `magpie.service`（`magpie-cli serve`）；`users.users.horonlee.linger = true` 让用户管理器随开机启动，SSH 登录前 gateway 已可用。桌面另由 `gui/magpie.nix` 安装 `magpie-app`，是否登录自启托盘由 `magpie-app autostart on|off` 管理（写入 XDG autostart，niri 会拉起 `xdg-desktop-autostart.target`）；打开后连接常驻网关。
+## Magpie
+
+桌面 profile 只安装 `magpie-app`，服务器 profile 只安装 `magpie-cli`。两者都提供 `magpie` 命令，`magpie.service` 使用同一个包运行 `magpie serve`。`users.users.horonlee.linger = true` 让网关随用户管理器开机启动，不必先登录桌面或 SSH。
+
+桌面菜单启动 `magpie-app`，托盘自启动由 `magpie-app autostart on|off` 管理。用户级菜单和自启动项使用 `magpie-app %u` 和 `magpie-app tray`，不要写死版本化的 Nix Store 路径。
 
 ## Rex
 
